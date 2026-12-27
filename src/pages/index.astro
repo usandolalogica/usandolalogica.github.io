@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main id="contenido">
+			<section class="hero">
+				<h1>{SITE_TITLE}</h1>
+				<p class="tagline">Reflexiones para pensar por cuenta propia.</p>
+				<p class="intro">
+					Este sitio es el respaldo del contenido que escribo desde 2012: primero en las
+					«notas» de Facebook, después en Weebly (2018) y ahora aquí, conservando las fechas
+					correspondientes de cada publicación.
+				</p>
+			</section>
+			<section class="lista" aria-label="Lista de reflexiones">
+				<h2>Últimas reflexiones</h2>
+				<ul class="lista-posts">
+					{posts.map((post) => (
+						<li class="post-card">
+							<a href={`/blog/${post.id}/`}>
+								<FormattedDate date={post.data.pubDate} />
+								<h3>{post.data.title}</h3>
+								<p>{post.data.description}</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

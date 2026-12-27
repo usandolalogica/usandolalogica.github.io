@@ -1,0 +1,91 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={`Sobre mí`} description={SITE_DESCRIPTION} />
+		<style>
+			.sobre {
+				max-width: 720px;
+				margin: 0 auto;
+				padding: 2.5rem 1rem 3rem;
+			}
+			.sobre h1 {
+				font-size: 2rem;
+				margin-bottom: 1em;
+			}
+			.sobre h2 {
+				font-size: 1.25rem;
+				margin-top: 2em;
+			}
+			.sobre p {
+				margin: 0 0 1.1em;
+			}
+			.cronologia {
+				list-style: none;
+				margin: 1em 0;
+				padding: 0;
+				border-left: 3px solid var(--accent);
+			}
+			.cronologia li {
+				padding: 0.4em 0 0.4em 1.2em;
+				color: var(--text-soft);
+			}
+			.cronologia strong {
+				color: var(--text);
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main id="contenido">
+			<div class="sobre">
+				<h1>Sobre mí</h1>
+				<p>
+					Soy {AUTHOR}. Desde hace más de una década escribo reflexiones y análisis sobre
+					la sociedad, el poder, la manipulación, la psiquis y la lógica aplicada a la vida
+					cotidiana. Lo publico primero para mí, después para quien quiera leerlo.
+				</p>
+
+				<h2>La historia de este sitio</h2>
+				<ul class="cronologia">
+					<li>
+						<strong>~2012</strong> — Escribo mis primeras reflexiones en la sección
+						«notas» de Facebook.
+					</li>
+					<li>
+						<strong>2018</strong> — Cuando Facebook borra esa parte, creo la página
+						Weebly «Usando la Lógica» y sigo publicando allí.
+					</li>
+					<li>
+						<strong>2026</strong> — Weebly anuncia el fin de su servicio para clientes de
+						Uruguay. Respaldo todo el contenido en WordPress.com
+						(usandolalogica.wordpress.com) con sus fechas correspondientes.
+					</li>
+					<li>
+						<strong>Ahora</strong> — Este sitio es la continuación independiente
+						del respaldo: mismo contenido, propio y sin depender de ninguna plataforma.
+					</li>
+				</ul>
+
+				<h2>Qué vas a encontrar aquí</h2>
+				<p>
+					Textos sobre cómo el sistema canaliza la rabia y la impotencia de la gente, los
+					«humanos manipuladores», los niveles de lógica, el sufrimiento psicológico y la
+					responsabilidad de pensar por cuenta propia. También capturas de las
+					publicaciones antiguas y algún video.
+				</p>
+				<p>
+					Si querés ver el sitio original en WordPress,
+					<a href="https://usandolalogica.wordpress.com">está aquí</a>.
+				</p>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

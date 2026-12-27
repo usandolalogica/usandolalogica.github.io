@@ -1,0 +1,19 @@
+---
+import { AUTHOR, SITE_TITLE } from '../consts';
+
+const year = new Date().getFullYear();
+const base = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+---
+
+<footer class="site">
+	<p>
+		&copy; {year} {AUTHOR} · {SITE_TITLE}
+	</p>
+	<p>
+		<a href="https://usandolalogica.wordpress.com">Sitio original en WordPress</a>
+		·
+		<a href={`${base}rss.xml`}>Feed RSS</a>
+	</p>
+</footer>
