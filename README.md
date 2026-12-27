@@ -58,7 +58,7 @@ git push -u origin main
 
 4. En GitHub: **Settings → Pages → Source: GitHub Actions**.
 5. El workflow `.github/workflows/deploy.yml` compila y publica solo en cada push.
-   La web queda en `https://matacutec-maker.github.io/` (repo de usuario).
+   La web queda en `https://usandolalogica.github.io/` (repo de usuario).
 
 ## Estructura
 
