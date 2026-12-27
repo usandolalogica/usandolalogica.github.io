@@ -1,0 +1,54 @@
+# Configuración del editor (Decap CMS) — https://usandolalogica.github.io/admin/
+#
+# IMPORTANTE (una sola vez):
+# 1. Créate una cuenta gratis en https://decapbridge.com
+# 2. Agrega un sitio: proveedor GitHub, repositorio
+#    usandolalogica/usandolalogica.github.io, y un token de GitHub con acceso
+#    de lectura/escritura a "Contents" (críalo en https://github.com/settings/tokens).
+#    URL de login del CMS: https://usandolalogica.github.io/admin/
+#    Tipo de autenticación: PKCE.
+# 3. DecapBridge te da un ID de sitio (un UUID). Reemplaza PEGA-AQUI-TU-SITE-ID
+#    por ese UUID en las dos líneas marcadas abajo.
+backend:
+  name: git-gateway
+  repo: usandolalogica/usandolalogica.github.io
+  branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/PEGA-AQUI-TU-SITE-ID/pkce
+  auth_token_endpoint: /sites/PEGA-AQUI-TU-SITE-ID/token
+  gateway_url: https://gateway.decapbridge.com
+
+auth:
+  email_claim: email
+  full_name_claim: name
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+site_url: https://usandolalogica.github.io
+display_url: https://usandolalogica.github.io
+locale: es
+
+# Las imágenes que subas desde el editor se guardan en public/images/
+# y se referencian en el texto como /images/nombre.webp
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: blog
+    label: Reflexiones
+    label_singular: Reflexión
+    folder: src/content/blog
+    create: true
+    slug: '{{slug}}'
+    extension: mdx
+    format: frontmatter
+    editor:
+      preview: false
+    fields:
+      - { label: 'Título', name: title, widget: string }
+      - { label: 'Resumen', name: description, widget: text, hint: 'Una frase que aparece en la portada y en el resumen.' }
+      - { label: 'Fecha', name: pubDate, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - { label: 'Imagen de portada', name: heroImage, widget: image, required: false }
+      - { label: 'Cuerpo', name: body, widget: markdown }

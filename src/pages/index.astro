@@ -4,7 +4,6 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { Image } from 'astro:assets';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const posts = (await getCollection('blog')).sort(
@@ -149,12 +148,7 @@ if (oso) {
 				<article class="pagina-articulo">
 					{oso.data.heroImage && (
 						<div class="hero-img">
-							<Image
-								width={oso.data.heroImage.width}
-								height={oso.data.heroImage.height}
-								src={oso.data.heroImage}
-								alt=""
-							/>
+							<img src={oso.data.heroImage} alt="" />
 						</div>
 					)}
 					<header class="encabezado">
