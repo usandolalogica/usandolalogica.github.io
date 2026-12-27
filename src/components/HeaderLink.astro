@@ -4,12 +4,23 @@ import type { HTMLAttributes } from 'astro/types';
 type Props = HTMLAttributes<'a'>;
 
 const { href, class: className, ...props } = Astro.props;
-const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+
+// Ruta de la página sin la base del sitio ('' para la portada, 'about/' para /about/)
+const pathname = Astro.url.pathname;
+const rel = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+
+const norm = (p: string) => p.replace(/^\/+|\/+$/g, '');
+const isActive = norm(href ?? '/') === norm(rel);
+
+// Enlace completo con la base incluida
+const fullHref = `${base}${norm(href ?? '')}${href?.endsWith('/') ? '/' : ''}`;
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
+<a href={fullHref} class:list={[className, { active: isActive }]} {...props}>
 	<slot />
 </a>
 <style>
