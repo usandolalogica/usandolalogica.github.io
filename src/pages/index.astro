@@ -34,8 +34,7 @@ if (oso) {
 		<style>
 			.intro-video {
 				max-width: 720px;
-				margin: 0 auto;
-				padding: 1.5rem 1rem 0.5rem;
+				margin: 1.25rem auto;
 				text-align: center;
 			}
 			.intro-video video {
@@ -87,15 +86,15 @@ if (oso) {
 	<body>
 		<Header />
 		<main id="contenido">
-			<section class="intro-video" aria-label="Video de intro">
-				<video controls preload="metadata" playsinline>
-					<source src={`${base}usandolalogica_jingle.mp4`} type="video/mp4" />
-					Tu navegador no puede reproducir este video.
-				</video>
-			</section>
 			<section class="hero">
 				<h1>{SITE_TITLE}</h1>
 				<p class="tagline">Reflexiones para pensar por cuenta propia.</p>
+				<div class="intro-video" aria-label="Video de intro">
+					<video controls preload="metadata" playsinline>
+						<source src={`${base}usandolalogica_jingle.mp4`} type="video/mp4" />
+						Tu navegador no puede reproducir este video.
+					</video>
+				</div>
 				<p class="intro">
 					Este sitio es el respaldo del contenido que escribo desde 2012: primero en las
 					«notas» de Facebook, después en Weebly (2018) y ahora aquí, conservando las fechas
