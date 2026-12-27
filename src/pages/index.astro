@@ -123,11 +123,27 @@ if (oso) {
 				<h1>{SITE_TITLE}</h1>
 				<p class="tagline">Reflexiones para pensar por cuenta propia.</p>
 				<div class="intro-video" aria-label="Video de intro">
-					<video controls preload="metadata" playsinline>
+					<video id="jingle" controls preload="metadata" playsinline autoplay muted>
 						<source src={`${base}usandolalogica_jingle.mp4`} type="video/mp4" />
 						Tu navegador no puede reproducir este video.
 					</video>
 				</div>
+				<script is:inline>
+					(function () {
+						var v = document.getElementById('jingle');
+						if (!v) return;
+						// Arranca solo (muted, siempre permitido) e intenta con sonido;
+						// si el navegador bloquea el audio, se queda en muted.
+						v.muted = false;
+						var p = v.play();
+						if (p && typeof p.catch === 'function') {
+							p.catch(function () {
+								v.muted = true;
+								v.play();
+							});
+						}
+					})();
+				</script>
 				<p class="intro">
 					Este sitio es el respaldo del contenido que escribo desde 2012: primero en las
 					«notas» de Facebook, después en Weebly (2018) y ahora aquí, conservando las fechas
