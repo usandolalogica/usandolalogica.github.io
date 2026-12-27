@@ -32,6 +32,18 @@ if (oso) {
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
+			.intro-video {
+				max-width: 720px;
+				margin: 0 auto;
+				padding: 1.5rem 1rem 0.5rem;
+				text-align: center;
+			}
+			.intro-video video {
+				width: 100%;
+				border-radius: var(--radius);
+				box-shadow: var(--box-shadow);
+				background: #000;
+			}
 			.pagina-articulo {
 				max-width: 760px;
 				margin: 0 auto;
@@ -75,6 +87,12 @@ if (oso) {
 	<body>
 		<Header />
 		<main id="contenido">
+			<section class="intro-video" aria-label="Video de intro">
+				<video controls preload="metadata" playsinline>
+					<source src={`${base}usandolalogica_jingle.mp4`} type="video/mp4" />
+					Tu navegador no puede reproducir este video.
+				</video>
+			</section>
 			<section class="hero">
 				<h1>{SITE_TITLE}</h1>
 				<p class="tagline">Reflexiones para pensar por cuenta propia.</p>
