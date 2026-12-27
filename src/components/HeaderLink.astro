@@ -17,7 +17,8 @@ const norm = (p: string) => p.replace(/^\/+|\/+$/g, '');
 const isActive = norm(href ?? '/') === norm(rel);
 
 // Enlace completo con la base incluida
-const fullHref = `${base}${norm(href ?? '')}${href?.endsWith('/') ? '/' : ''}`;
+const fullHref =
+	href === '/' ? base : `${base}${norm(href ?? '')}${href?.endsWith('/') ? '/' : ''}`;
 ---
 
 <a href={fullHref} class:list={[className, { active: isActive }]} {...props}>
