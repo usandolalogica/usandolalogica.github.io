@@ -11,6 +11,9 @@ const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
+// El oso se muestra completo inline en la portada, sin tarjeta ni página propia
+const enLista = posts.filter((p) => p.id !== 'yo-tambien-elijo-al-oso');
+
 const base = import.meta.env.BASE_URL.endsWith('/')
 	? import.meta.env.BASE_URL
 	: `${import.meta.env.BASE_URL}/`;
@@ -84,7 +87,7 @@ if (oso) {
 			<section class="lista" aria-label="Lista de reflexiones">
 				<h2>Últimas reflexiones</h2>
 				<ul class="lista-posts">
-					{posts.map((post) => (
+					{enLista.map((post) => (
 						<li class="post-card">
 							<a href={`${base}blog/${post.id}/`}>
 								<FormattedDate date={post.data.pubDate} />
@@ -112,9 +115,7 @@ if (oso) {
 						<p class="date">
 							Publicado el <FormattedDate date={oso.data.pubDate} />
 						</p>
-						<h2>
-							<a href={`${base}blog/${oso.id}/`}>{oso.data.title}</a>
-						</h2>
+						<h2>{oso.data.title}</h2>
 					</header>
 					<div class="prose">
 						<OsoContent />
