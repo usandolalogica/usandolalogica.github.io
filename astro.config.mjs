@@ -6,9 +6,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	// URL final: https://matacutec-maker.github.io/usandolalogica
+	// Repo de usuario: la web vive en la raíz del dominio
 	site: 'https://matacutec-maker.github.io',
-	base: '/usandolalogica',
+	base: '/',
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
