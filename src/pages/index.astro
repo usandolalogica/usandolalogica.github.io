@@ -1,75 +1,24 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { Image } from 'astro:assets';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
-// Orden de publicación en la portada
-const order = ['origen-usando-la-logica', 'yo-tambien-elijo-al-oso'];
 const posts = (await getCollection('blog')).sort(
-	(a, b) => order.indexOf(a.id) - order.indexOf(b.id),
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
 const base = import.meta.env.BASE_URL.endsWith('/')
 	? import.meta.env.BASE_URL
 	: `${import.meta.env.BASE_URL}/`;
-
-const articulos = [];
-for (const post of posts) {
-	const { Content } = await render(post);
-	articulos.push({ post, Content });
-}
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			.pagina-articulo {
-				max-width: 760px;
-				margin: 0 auto;
-				padding: 1.5rem 1rem 2.5rem;
-			}
-			.pagina-articulo + .pagina-articulo {
-				border-top: 1px solid var(--border);
-			}
-			.encabezado {
-				text-align: center;
-				margin-bottom: 1.5em;
-			}
-			.encabezado .date {
-				color: var(--text-soft);
-				font-size: 0.9rem;
-				margin: 0;
-			}
-			.encabezado h2 {
-				margin: 0.25em 0 0;
-				font-size: 1.8rem;
-				line-height: 1.2;
-			}
-			.encabezado a {
-				color: var(--text);
-				text-decoration: none;
-			}
-			.encabezado a:hover {
-				color: var(--accent);
-			}
-			.hero-img {
-				text-align: center;
-				margin-bottom: 1.5em;
-			}
-			.hero-img img {
-				display: inline-block;
-				max-width: 100%;
-				max-height: 70vh;
-				width: auto;
-				height: auto;
-			}
-		</style>
 	</head>
 	<body>
 		<Header />
@@ -79,38 +28,24 @@ for (const post of posts) {
 				<p class="tagline">Reflexiones para pensar por cuenta propia.</p>
 				<p class="intro">
 					Este sitio es el respaldo del contenido que escribo desde 2012: primero en las
-					«notas» de Facebook, después en Weebly (2018) y ahora aquí, conservando las
-					fechas correspondientes de cada publicación.
+					«notas» de Facebook, después en Weebly (2018) y ahora aquí, conservando las fechas
+					correspondientes de cada publicación.
 				</p>
 			</section>
-
-			{
-				articulos.map(({ post, Content }) => (
-					<article class="pagina-articulo">
-						{post.data.heroImage && (
-							<div class="hero-img">
-								<Image
-									width={post.data.heroImage.width}
-									height={post.data.heroImage.height}
-									src={post.data.heroImage}
-									alt=""
-								/>
-							</div>
-						)}
-						<header class="encabezado">
-							<p class="date">
-								Publicado el <FormattedDate date={post.data.pubDate} />
-							</p>
-							<h2>
-								<a href={`${base}blog/${post.id}/`}>{post.data.title}</a>
-							</h2>
-						</header>
-						<div class="prose">
-							<Content />
-						</div>
-					</article>
-				))
-			}
+			<section class="lista" aria-label="Lista de reflexiones">
+				<h2>Últimas reflexiones</h2>
+				<ul class="lista-posts">
+					{posts.map((post) => (
+						<li class="post-card">
+							<a href={`${base}blog/${post.id}/`}>
+								<FormattedDate date={post.data.pubDate} />
+								<h3>{post.data.title}</h3>
+								<p>{post.data.description}</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
 		</main>
 		<Footer />
 	</body>
