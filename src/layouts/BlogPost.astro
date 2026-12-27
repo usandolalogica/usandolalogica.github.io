@@ -81,5 +81,13 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			</article>
 		</main>
 		<Footer />
+		<script is:inline>
+			// Cierra el lightbox de las capturas con la tecla Esc
+			document.addEventListener('keydown', function (e) {
+				if (e.key !== 'Escape') return;
+				var aberto = document.querySelector('.lightbox:target');
+				if (aberto) location.hash = '!';
+			});
+		</script>
 	</body>
 </html>
