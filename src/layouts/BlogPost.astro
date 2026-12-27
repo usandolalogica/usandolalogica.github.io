@@ -20,14 +20,16 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			}
 			.hero-image {
 				width: 100%;
-				max-height: 420px;
-				overflow: hidden;
+				padding: 1.5rem 0 0.5rem;
+				text-align: center;
 			}
 			.hero-image img {
-				display: block;
+				display: inline-block;
 				margin: 0 auto;
-				width: 100%;
-				object-fit: cover;
+				width: auto;
+				height: auto;
+				max-width: 100%;
+				max-height: 75vh;
 			}
 			.prose {
 				width: 760px;
@@ -60,7 +62,12 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			<article>
 				{heroImage && (
 					<div class="hero-image">
-						<Image width={1200} height={630} src={heroImage} alt="" />
+						<Image
+							width={heroImage.width}
+							height={heroImage.height}
+							src={heroImage}
+							alt=""
+						/>
 					</div>
 				)}
 				<div class="prose">
